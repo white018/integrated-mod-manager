@@ -89,7 +89,7 @@ function CategoryPanels() {
 			<div
 				ref={gridRef}
 				className="grid w-full justify-center gap-3 px-2"
-				style={{ gridTemplateColumns: "repeat(auto-fill, 9rem)" }}
+				style={{ gridTemplateColumns: "repeat(auto-fill, 7.5rem)" }}
 				onKeyDown={(e) => {
 					if (e.key.length == 1 && !e.ctrlKey && !e.altKey && !e.metaKey) {
 						// typing on a panel goes to the category search, not the mod search
@@ -104,12 +104,12 @@ function CategoryPanels() {
 						data-index={index}
 						onClick={() => open(cat)}
 						className={
-							"hover:bg-accent/10 focus-visible:bg-accent/10 focus-visible:border-accent text-accent flex flex-col items-center w-36 gap-1 p-2 duration-200 border rounded-lg outline-none " +
+							"hover:bg-accent/10 focus-visible:bg-accent/10 focus-visible:border-accent text-accent flex flex-col items-center w-30 gap-1 p-2 duration-200 border rounded-lg outline-none " +
 							(index == active ? "bg-accent/10 border-accent" : "border-transparent")
 						}
 						style={cat.total == 0 ? { opacity: 0.5, filter: "grayscale(1)" } : {}}
 					>
-						<CategoryIcon cat={cat} className="w-24 h-24" />
+						<CategoryIcon cat={cat} className="w-14 h-14" />
 						<span className="w-full text-sm text-center truncate">
 							{cat._sName == "All"
 								? textData.All
