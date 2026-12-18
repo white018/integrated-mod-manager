@@ -17,6 +17,8 @@ function normalizeDirEntry<T extends fs.DirEntry>(entry: T): T {
 	};
 }
 
+export const readFile = (path: string, options?: fs.ReadFileOptions) => fs.readFile(toFs(path), options);
+
 export const readTextFile = (path: string, options?: fs.ReadFileOptions) => fs.readTextFile(toFs(path), options);
 
 export const writeTextFile = (path: string, data: string, options?: fs.WriteFileOptions) =>

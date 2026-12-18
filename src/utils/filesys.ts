@@ -1,5 +1,5 @@
 import defConfig from "../default.json";
-import { copyFile, exists, mkdir, readDir, readTextFile, remove, rename, writeFile, writeTextFile } from "./fs";
+import { copyFile, exists, mkdir, readDir, readFile, readTextFile, remove, rename, writeFile, writeTextFile } from "./fs";
 import {
 	exts,
 	IGNORE,
@@ -1889,6 +1889,19 @@ export async function savePreviewImageFromData(relPath: string, type: string, da
 	saveConfigs();
 
 	addToast({ type: "success", message: textData._Toasts.ImgSaved });
+}
+// Saves the first image among `paths` (e.g. files dropped from the OS) as the preview. Returns false if none was an image.
+export async function savePreviewImageFromPaths(relPath: string, paths: string[]) {
+	const file = paths.find((p) => exts.includes(p.split(".").pop()?.toLowerCase() || ""));
+	if (!file) return false;
+	try {
+		await savePreviewImageFromData(relPath, file.split(".").pop()!.toLowerCase(), await readFile(file));
+	} catch (err) {
+		error("[IMM] Error saving dropped preview image:", err);
+		addToast({ type: "error", message: textData._Toasts.ErrOcc });
+		return false;
+	}
+	return true;
 }
 export async function savePreviewImage(path: string) {
 	try {

@@ -65,8 +65,8 @@ import ModPreferences from "./components/ModPreferences";
 import { info } from "@/lib/logger";
 import ModPreviewCrop from "./components/ModPreviewCrop";
 import ModPreview from "./components/ModPreview";
-import { savePreviewImageFromData } from "@/utils/filesys";
-import { useDropzone } from "react-dropzone";
+import { savePreviewImageFromPaths } from "@/utils/filesys";
+import { useFileDropZone } from "@/hooks/use-file-drop-zone";
 
 let text = "";
 let curUrlIndex = 0;
@@ -225,29 +225,16 @@ function RightLocal() {
 	}
 	const [category, setCategory] = useState({ name: "-1", icon: "" });
 	const lastUpdated = useAtomValue(LAST_UPDATED);
-	const [isPreviewDragActive, setIsPreviewDragActive] = useState(false);
-	const onPreviewDrop = useCallback(
-		async (acceptedFiles: File[]) => {
-			if (!item?.path || acceptedFiles.length === 0) return;
-			const file = acceptedFiles[0];
-			const extension = file.type.split("/").pop() || "png";
-			const data = new Uint8Array(await file.arrayBuffer());
-			await savePreviewImageFromData(item.path, extension, data);
+	const previewRef = useRef<HTMLDivElement | null>(null);
+	const isPreviewDragActive = useFileDropZone(
+		previewRef,
+		async (paths) => {
+			if (!item?.path || !(await savePreviewImageFromPaths(item.path, paths))) return;
 			setDialogType("preview-crop");
 			setDialogOpen(true);
 		},
-		[item?.path]
+		!!item?.path
 	);
-	const { getRootProps: getPreviewRootProps, getInputProps: getPreviewInputProps } = useDropzone({
-		onDrop: onPreviewDrop,
-		multiple: false,
-		accept: { "image/png": [".png"], "image/jpeg": [".jpg", ".jpeg"], "image/gif": [".gif"], "image/webp": [".webp"] },
-		noClick: true,
-		onDragEnter: () => setIsPreviewDragActive(true),
-		onDragLeave: () => setIsPreviewDragActive(false),
-		onDropAccepted: () => setIsPreviewDragActive(false),
-		onDropRejected: () => setIsPreviewDragActive(false),
-	});
 	function renameMod(path: string, newPath: string) {
 		changeModName(path, newPath)
 			.then((newPath) => {
@@ -436,10 +423,9 @@ function RightLocal() {
 						)}
 					</div>
 					<SidebarGroup
-						{...getPreviewRootProps()}
+						ref={previewRef}
 						className={`min-h-48 max-h-48 overflow-hidden w-82 mt-1 data-zzz:rounded-[0.0625rem] border rounded-lg data-zzz:rounded-tr-2xl data-zzz:rounded-bl-2xl select-nzone relative ${isPreviewDragActive ? "border-accent" : ""}`}
 					>
-						<input {...getPreviewInputProps()} />
 						{/* <EditIcon
 							onClick={() => {
 								item && savePreviewImage(item.path);

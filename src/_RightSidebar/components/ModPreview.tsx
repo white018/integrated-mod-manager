@@ -1,12 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { DialogContent } from "@/components/ui/dialog";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { savePreviewImageFromData } from "@/utils/filesys";
+import { savePreviewImageFromData, savePreviewImageFromPaths } from "@/utils/filesys";
 import { TEXT_DATA } from "@/utils/vars";
 import { useAtomValue } from "jotai";
 import { UploadIcon } from "lucide-react";
 import { useCallback, useEffect, useRef } from "react";
-import { useDropzone } from "react-dropzone";
+import { useFileDropZone } from "@/hooks/use-file-drop-zone";
 function ModPreview({
 	item,
 	setDialogType,
@@ -31,17 +31,9 @@ function ModPreview({
 	);
 
 	const inputRef = useRef<HTMLInputElement>(null);
-
-	const { getRootProps, getInputProps, isDragActive } = useDropzone({
-		onDrop,
-		multiple: false,
-		accept: {
-			"image/png": [".png"],
-			"image/jpeg": [".jpg", ".jpeg"],
-			"image/gif": [".gif"],
-			"image/webp": [".webp"],
-		},
-		noClick: true,
+	const dropRef = useRef<HTMLDivElement>(null);
+	const isDragActive = useFileDropZone(dropRef, async (paths) => {
+		if (await savePreviewImageFromPaths(item.path, paths)) setDialogType("preview-crop");
 	});
 	useEffect(() => {
 		function handlePaste(event: ClipboardEvent) {
@@ -88,13 +80,22 @@ function ModPreview({
 			<div className="min-h-fit text-accent mb-4 text-3xl">{textData.Others.setPreview}</div>
 
 			<div
-				{...getRootProps({
-					className: `h-64 w-128 border-[0.09375rem] border-dashed rounded items-center justify-center flex flex-col transition-colors ${
-						isDragActive ? "border-accent bg-accent/10" : "border-accent/30"
-					}`,
-				})}
+				ref={dropRef}
+				className={`h-64 w-128 border-[0.09375rem] border-dashed rounded items-center justify-center flex flex-col transition-colors ${
+					isDragActive ? "border-accent bg-accent/10" : "border-accent/30"
+				}`}
 			>
-				<input {...getInputProps()} ref={inputRef} />
+				<input
+					ref={inputRef}
+					type="file"
+					accept="image/png,image/jpeg,image/gif,image/webp"
+					className="hidden"
+					onChange={(e) => {
+						const file = e.target.files?.[0];
+						if (file) onDrop([file]);
+						e.target.value = "";
+					}}
+				/>
 				{isDragActive ? (
 					<p className="text-accent">{textData.Others.dropImage}</p>
 				) : (
