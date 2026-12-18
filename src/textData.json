@@ -88,7 +88,8 @@
 			"FailedRename": "Failed to rename mod. Please try again.",
 			"UnableCat": "Unable to categorize: <item/>",
 			"ErrInstall": "Error installing <item/>",
-			"SuccessInstall": "<success/>/<total/> mod(s) installed successfully."
+			"SuccessInstall": "<success/>/<total/> mod(s) installed successfully.",
+			"SkippedNonArchive": "Skipped <count/> non-archive item(s)."
 		},
 		"_Help": {
 			"SwitchGames": {
@@ -484,7 +485,8 @@
 				"Irrev": "This action is irreversible.",
 				"NoMods": "No mods found in directory",
 				"SearchCategory": "Search categories...",
-				"NoModsInCategory": "No mods in this category"
+				"NoModsInCategory": "No mods in this category",
+				"DropToInstall": "Drop archives to install into <category/>"
 			}
 		},
 		"_Progress": {
@@ -833,7 +835,8 @@
 			"FailedRename": "重命名模组失败。请重试。",
 			"UnableCat": "无法分类：<item/>",
 			"ErrInstall": "安装 <item/> 时出错",
-			"SuccessInstall": "<success/>/<total/> 个模组安装成功。"
+			"SuccessInstall": "<success/>/<total/> 个模组安装成功。",
+			"SkippedNonArchive": "Skipped <count/> non-archive item(s)."
 		},
 		"_Help": {
 			"SwitchGames": {
@@ -1211,7 +1214,8 @@
 				"Irrev": "此操作不可逆转。",
 				"NoMods": "目录中未找到模组",
 				"SearchCategory": "Search categories...",
-				"NoModsInCategory": "No mods in this category"
+				"NoModsInCategory": "No mods in this category",
+				"DropToInstall": "Drop archives to install into <category/>"
 			}
 		},
 		"_Progress": {
@@ -1560,7 +1564,8 @@
 			"FailedRename": "Не удалось переименовать мод. Пожалуйста, попробуйте снова.",
 			"UnableCat": "Невозможно категоризировать: <item/>",
 			"ErrInstall": "Ошибка установки <item/>",
-			"SuccessInstall": "<success/>/<total/> модов успешно установлено."
+			"SuccessInstall": "<success/>/<total/> модов успешно установлено.",
+			"SkippedNonArchive": "Skipped <count/> non-archive item(s)."
 		},
 		"_Help": {
 			"SwitchGames": {
@@ -1965,7 +1970,8 @@
 				"Irrev": "Это действие НЕЛЬЗЯ отменить.",
 				"NoMods": "Моды не найдены в папке",
 				"SearchCategory": "Search categories...",
-				"NoModsInCategory": "No mods in this category"
+				"NoModsInCategory": "No mods in this category",
+				"DropToInstall": "Drop archives to install into <category/>"
 			}
 		},
 		"_Progress": {
@@ -2314,7 +2320,8 @@
 			"FailedRename": "Modの名前変更に失敗しました。もう一度お試しください。",
 			"UnableCat": "分類できません：<item/>",
 			"ErrInstall": "<item/>のインストール中にエラーが発生しました",
-			"SuccessInstall": "<success/>/<total/> 個のModが正常にインストールされました。"
+			"SuccessInstall": "<success/>/<total/> 個のModが正常にインストールされました。",
+			"SkippedNonArchive": "アーカイブ以外の <count/> 件をスキップしました。"
 		},
 		"_Help": {
 			"SwitchGames": {
@@ -2710,7 +2717,8 @@
 				"Irrev": "この操作は元に戻せません。",
 				"NoMods": "ディレクトリにModが見つかりません",
 				"SearchCategory": "カテゴリを検索...",
-				"NoModsInCategory": "このカテゴリにModはありません"
+				"NoModsInCategory": "このカテゴリにModはありません",
+				"DropToInstall": "アーカイブをドロップして <category/> にインストール"
 			}
 		},
 		"_Progress": {
@@ -3059,7 +3067,8 @@
 			"FailedRename": "모드 이름 변경에 실패했습니다. 다시 시도하세요.",
 			"UnableCat": "분류할 수 없습니다: <item/>",
 			"ErrInstall": "<item/> 설치 중 오류 발생",
-			"SuccessInstall": "<success/>/<total/>개의 모드가 성공적으로 설치되었습니다."
+			"SuccessInstall": "<success/>/<total/>개의 모드가 성공적으로 설치되었습니다.",
+			"SkippedNonArchive": "Skipped <count/> non-archive item(s)."
 		},
 		"_Help": {
 			"SwitchGames": {
@@ -3453,7 +3462,8 @@
 				"Irrev": "이 작업은 되돌릴 수 없습니다.",
 				"NoMods": "디렉토리에서 모드를 찾을 수 없습니다",
 				"SearchCategory": "Search categories...",
-				"NoModsInCategory": "No mods in this category"
+				"NoModsInCategory": "No mods in this category",
+				"DropToInstall": "Drop archives to install into <category/>"
 			}
 		},
 		"_Progress": {
