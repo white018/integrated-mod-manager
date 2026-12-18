@@ -1,5 +1,6 @@
 import {
 	CATEGORY,
+	CATEGORY_PANEL_OPEN,
 	CONFLICTS,
 	FILTER,
 	INIT_DONE,
@@ -14,7 +15,7 @@ import {
 	SOURCE,
 	TEXT_DATA,
 } from "@/utils/vars";
-import { useAtom, useAtomValue } from "jotai";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { AnimatePresence, motion } from "motion/react";
 import CardLocal from "./components/CardLocal";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -23,11 +24,15 @@ import { toggleMod } from "@/utils/filesys";
 import MiniSearch from "minisearch";
 import { join, setChange } from "@/utils/hotreload";
 import { toFs } from "@/utils/pathsep";
-import { managedSRC } from "@/utils/consts";
+import { managedSRC, UNCATEGORIZED } from "@/utils/consts";
 import { openPath } from "@tauri-apps/plugin-opener";
 import { Mod } from "@/utils/types";
 import { addToast } from "@/_Toaster/ToastProvider";
 import { info } from "@/lib/logger";
+import { Button } from "@/components/ui/button";
+import { ArrowLeftIcon } from "lucide-react";
+import { CategoryIcon } from "./components/CategoryPanels";
+import { useLocalCategories } from "@/hooks/use-local-categories";
 // import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 // import { RefreshCwIcon } from "lucide-react";
 // import { addToast } from "@/_Toaster/ToastProvider";
@@ -75,7 +80,11 @@ function MainLocal() {
 	const [visibleRange, setVisibleRange] = useState({ start: -1, end: -1 });
 	const [selected, setSelected] = useAtom(SELECTED);
 	const containerRef = useRef<HTMLDivElement | null>(null);
-	const toggleOn = useAtomValue(SETTINGS).global.local.toggleClick;
+	const settings = useAtomValue(SETTINGS);
+	const toggleOn = settings.global.local.toggleClick;
+	const panelView = settings.global.local.categoryView == 1;
+	const setPanelOpen = useSetAtom(CATEGORY_PANEL_OPEN);
+	const localCategories = useLocalCategories();
 	const sort = useAtomValue(SORT);
 	const scrollTimeoutRef = useRef<number | null>(null);
 	const searchDBRef = useRef<MiniSearch<Mod> | null>(null);
@@ -247,8 +256,45 @@ function MainLocal() {
 		setFilteredList(newList);
 	}, [modList, filter, category, search, sort]);
 
+	const currentCategory = useMemo(() => {
+		if (category.size == 0) return localCategories.special[0];
+		const name = [...category][0];
+		return (
+			[...localCategories.special, ...localCategories.all].find((cat) => cat._sName == name) || {
+				_sName: name,
+				_sIconUrl: "",
+				total: 0,
+				enabled: 0,
+			}
+		);
+	}, [category, localCategories]);
+	const categoryEmpty = category.size > 0 && !modList.some((mod) => category.has(mod.parent));
+	useEffect(() => {
+		if (!panelView) return;
+		// capture phase: runs before TopBar's handler moves focus to the search input
+		const onKeyDown = (e: KeyboardEvent) => {
+			if (e.key != "Escape") return;
+			const active = document.activeElement;
+			if (active && ["INPUT", "TEXTAREA"].includes(active.tagName)) return;
+			if (document.querySelector('[role="dialog"], [role="alertdialog"]')) return;
+			setPanelOpen(true);
+		};
+		const onMouseUp = (e: MouseEvent) => {
+			if (e.button != 3) return;
+			e.preventDefault();
+			setPanelOpen(true);
+		};
+		window.addEventListener("keydown", onKeyDown, true);
+		window.addEventListener("mouseup", onMouseUp);
+		return () => {
+			window.removeEventListener("keydown", onKeyDown, true);
+			window.removeEventListener("mouseup", onMouseUp);
+		};
+	}, [panelView]);
+
 	const handleClick = async (e: MouseEvent, mod: Mod) => {
 		const click = e.button;
+		if (click != 0 && click != 1 && click != 2) return;
 		let tag = (e.target as HTMLElement).tagName.toLowerCase();
 		if (tag == "button") {
 			return;
@@ -325,18 +371,21 @@ function MainLocal() {
 		[visibleRange]
 	);
 	const noItems = useMemo(() => {
+		const empty = modList.length == 0 || categoryEmpty;
 		return (
 			<div
 				className="text-muted flex flex-col items-center justify-center w-full h-0 duration-200"
 				style={{
-					height: modList.length == 0 ? "100%" : "0px",
-					opacity: modList.length == 0 ? 1 : 0,
+					height: empty ? "100%" : "0px",
+					opacity: empty ? 1 : 0,
 				}}
 			>
-				<label>{textData._Main._MainLocal.NoMods}</label>
+				<label>
+					{modList.length == 0 ? textData._Main._MainLocal.NoMods : textData._Main._MainLocal.NoModsInCategory}
+				</label>
 			</div>
 		);
-	}, [modList, source]);
+	}, [modList, source, categoryEmpty, textData]);
 	// info(conflicts);
 	return (
 		<>
@@ -346,6 +395,21 @@ function MainLocal() {
 				className="flex flex-col items-center w-full h-screen overflow-x-hidden overflow-y-auto duration-300"
 			>
 				{" "}
+				{panelView && (
+					<div className="text-accent z-200 flex items-center w-full gap-2 px-2 py-1">
+						<Button onClick={() => setPanelOpen(true)} title={textData.Back}>
+							<ArrowLeftIcon className="w-4 h-4 pointer-events-none" />
+						</Button>
+						<CategoryIcon cat={currentCategory} className="w-8 h-8" />
+						<span className="max-w-48 truncate">
+							{currentCategory._sName == "All"
+								? textData.All
+								: currentCategory._sName == UNCATEGORIZED
+									? textData._Main._components._BottomBar.Uncategorized
+									: currentCategory._sName}
+						</span>
+					</div>
+				)}
 				<label className="text-muted z-200 flex flex-col items-center gap-1">
 					<label className="flex items-center">
 						{filteredList.length} {textData.Items}{" "}
