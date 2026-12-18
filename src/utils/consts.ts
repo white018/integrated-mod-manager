@@ -111,6 +111,7 @@ export const DEFAULTS = {
 			},
 			local: {
 				toggleClick: 2,
+				categoryView: 1,
 				modView: 0,
 				nsfw: 2,
 			},
@@ -157,6 +158,7 @@ export const DEFAULTS = {
 	} as Record<string, string | { [key: string]: string }>,
 	SORT: "default",
 	CATEGORY: new Set([]) as Set<string>,
+	CATEGORY_PANEL_OPEN: true,
 	SEARCH: "",
 	INSTALLED_ITEMS: [] as InstalledItem[],
 	ONLINE_DATA: {} as OnlineData,

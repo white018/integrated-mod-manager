@@ -53,6 +53,7 @@ import {
 	HardDriveIcon,
 	InfoIcon,
 	KeyboardIcon,
+	LayoutGridIcon,
 	LanguagesIcon,
 	Maximize2Icon,
 	MonitorIcon,
@@ -60,6 +61,7 @@ import {
 	MousePointerClickIcon,
 	PauseIcon,
 	PlayIcon,
+	Rows3Icon,
 	Settings2Icon,
 	SettingsIcon,
 	SquareIcon,
@@ -387,6 +389,30 @@ function Settings({ leftSidebarOpen }: { leftSidebarOpen: boolean }) {
 										</>
 									),
 									label: textData._LeftSideBar._components._Settings._Toggle.RightClick,
+								},
+							]}
+						/>
+					</SettingRow>
+					<SettingRow label={textData._LeftSideBar._components._Settings.CategoryView}>
+						<SettingTabs
+							defaultValue={(settings.global.local.categoryView ?? 1).toString()}
+							onValueChange={(e) => {
+								setSettings((prev) => {
+									prev.global.local.categoryView = parseInt(e) as 0 | 1;
+									return { ...prev };
+								});
+								saveConfigs();
+							}}
+							options={[
+								{
+									value: "0",
+									icon: Rows3Icon,
+									label: textData._LeftSideBar._components._Settings._CategoryView.Bar,
+								},
+								{
+									value: "1",
+									icon: LayoutGridIcon,
+									label: textData._LeftSideBar._components._Settings._CategoryView.Panel,
 								},
 							]}
 						/>

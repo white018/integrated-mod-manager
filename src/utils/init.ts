@@ -241,6 +241,7 @@ export async function updateConfig(oconfig = null as any) {
 				},
 				local: {
 					toggleClick: oconfig.toggleClick ?? 2,
+					categoryView: 1,
 					modView: 0,
 					nsfw: 2,
 				},
@@ -649,7 +650,7 @@ export async function main(useGame = "" as Games) {
 			"color-mix(in oklab, var(--background) " + config.display?.bgOpacity * 100 + "%, transparent)";
 
 	store.set(SETTINGS, (prev) => ({
-		global: { ...prev.global, ...config },
+		global: { ...prev.global, ...config, local: { ...prev.global.local, ...config.local } },
 		game: { ...prev.game, ...configXX.settings },
 	}));
 	initHelpers();

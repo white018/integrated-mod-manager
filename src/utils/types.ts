@@ -25,6 +25,7 @@ export interface GlobalSettings {
 	}
 	local:{
 		toggleClick: 0 | 2;
+		categoryView: 0 | 1;
 		modView: 0 | 1 | 2;
 		nsfw: 0 | 1 | 2;
 	}
