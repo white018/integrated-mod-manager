@@ -1,10 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { UNCATEGORIZED } from "@/utils/consts";
-import { CATEGORIES, CATEGORY, MOD_LIST, ONLINE, ONLINE_PATH, ONLINE_SORT, ONLINE_TYPE, TEXT_DATA } from "@/utils/vars";
+import { CATEGORIES, CATEGORY, ONLINE, ONLINE_PATH, ONLINE_SORT, ONLINE_TYPE, TEXT_DATA } from "@/utils/vars";
 import { useAtom, useAtomValue } from "jotai";
 import { ChevronUpIcon, FileQuestionIcon, GroupIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
+import { useLocalCategories } from "@/hooks/use-local-categories";
 
 function BottomBar() {
 	const textData = useAtomValue(TEXT_DATA);
@@ -13,10 +14,10 @@ function BottomBar() {
 	const onlineType = useAtomValue(ONLINE_TYPE);
 	const onlineSort = useAtomValue(ONLINE_SORT);
 	const online = useAtomValue(ONLINE);
-	const modList = useAtomValue(MOD_LIST);
+	const local = useLocalCategories();
 	const categories = useAtomValue(CATEGORIES);
 	const [expanded, setExpanded] = useState(false);
-	const localCategories = useMemo(() => {
+	const localCategories = useMemo<{ _sName: string; _sIconUrl: string; _special?: boolean }[]>(() => {
 		// info("Online Path:", onlinePath);
 		return online
 			? categories.filter((_, index) =>
@@ -27,15 +28,8 @@ function BottomBar() {
 							index <= categories.findIndex((c) => c._sName == "Swords")
 						: true
 				)
-			: [
-					{ _sName: "All", _sIconUrl: "/icons/all.png", _special: true },
-					...(modList.some((mod) => mod.parent == UNCATEGORIZED)
-						? [{ _sName: UNCATEGORIZED, _sIconUrl: "/icons/uncategorized.png", _special: true }]
-						: []),
-					...categories.filter((cat) => modList.some((mod) => mod.parent == cat._sName)),
-				];
-	}, [categories, modList, online, onlinePath]);
-	console.log(onlinePath)
+			: [...local.special, ...local.nonEmpty];
+	}, [categories, local, online, onlinePath]);
 	return (
 		<div
 			className="min-h-20 duration-200 flex items-center justify-center w-full h-20 p-2"
