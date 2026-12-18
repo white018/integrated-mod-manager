@@ -44,6 +44,7 @@ import {
 	deleteMod,
 	getModDetails,
 	installFromArchives,
+	resolveInstallCategory,
 	refreshModList,
 	saveConfigs,
 	selectPath,
@@ -906,7 +907,7 @@ function RightLocal() {
 										title: "Select .7z/.zip/.rar Archive(s) to Install Mod(s) From",
 									})) as string[] | null;
 									if (!files || files.length === 0) return;
-									installFromArchives(files || ([] as string[])).then(async () => {
+									installFromArchives(files || ([] as string[]), resolveInstallCategory()).then(async () => {
 										setModList(await refreshModList());
 									});
 								}}

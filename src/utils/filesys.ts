@@ -17,6 +17,8 @@ import {
 import {
 	BACKUP_INI,
 	CATEGORIES,
+	CATEGORY,
+	CATEGORY_PANEL_OPEN,
 	DATA,
 	DOWNLOAD_LIST,
 	ERR,
@@ -1950,13 +1952,21 @@ export async function applyPreset(data: string[], name = "") {
 		throw error;
 	}
 }
-export async function installFromArchives(archives: string[]) {
+// Category that manually installed mods go into: the one category being viewed, else Uncategorized.
+export function resolveInstallCategory() {
+	const panelView = store.get(SETTINGS).global.local.categoryView == 1;
+	const category = store.get(CATEGORY);
+	if (panelView && store.get(CATEGORY_PANEL_OPEN)) return UNCATEGORIZED;
+	if (category.size == 1) return [...category][0];
+	return UNCATEGORIZED;
+}
+export async function installFromArchives(archives: string[], category = UNCATEGORIZED) {
 	// const categories = store.get(CATEGORIES).map((cat) => cat._sName);
 	let success = 0;
 	async function extractArchive(archive: string) {
 		if (!archive) return;
 		const name = archive.split(/[/\\]/).pop()!.split(".").slice(0, -1).join(".");
-		const root = join(src, managedSRC, UNCATEGORIZED);
+		const root = join(src, managedSRC, category);
 		await mkdir(root, { recursive: true });
 		let counter = 0;
 		let finalName = `${name}_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
@@ -1969,10 +1979,10 @@ export async function installFromArchives(archives: string[]) {
 			info("[IMM] Extracting archive:", archive, "to", dest);
 			const element = {
 				name: finalName,
-				path: UNCATEGORIZED + "/" + finalName,
+				path: category + "/" + finalName,
 				source: "",
 				fname: archive.split(/[/\\]/).pop()!,
-				category: UNCATEGORIZED,
+				category,
 				updatedAt: 0,
 				dlPath: dest,
 				key: `${finalName}_${archive.split(/[/\\]/).pop()!}_${finalName}_0`,
