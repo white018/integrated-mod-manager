@@ -48,12 +48,14 @@ import {
 	refreshModList,
 	saveConfigs,
 	selectPath,
+	toggleMod,
 } from "@/utils/filesys";
 import { Label } from "@/components/ui/label";
 import { Games, Mod, ModDataObj } from "@/utils/types";
 import ManageCategories from "./components/ManageCategories";
 import { Dialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { vkToDisplay } from "@/utils/hotkeyUtils";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AnimatePresence, motion } from "motion/react";
@@ -198,6 +200,16 @@ function RightLocal() {
 	const textData = useAtomValue(TEXT_DATA);
 	const [data, setData] = useAtom(DATA);
 	const [item, setItem] = useState<Mod | undefined>();
+	const [toggling, setToggling] = useState(false);
+	async function toggleItem(enabled: boolean) {
+		if (!item) return;
+		const path = item.path;
+		setToggling(true);
+		const success = await toggleMod(path, enabled);
+		setToggling(false);
+		if (success) setModList((prev) => prev.map((m) => (m.path == path ? { ...m, enabled } : m)));
+		else addToast({ type: "error", message: textData._Toasts.ErrToggle });
+	}
 
 	const [alertOpen, setAlertOpen] = useState(false);
 	const [popoverOpen, setPopoverOpen] = useState(false);
@@ -390,6 +402,16 @@ function RightLocal() {
 								>
 									<ArrowUpRightFromSquareIcon className="max-h-3" />
 								</Button>
+								<Switch
+									checked={!!item.enabled}
+									disabled={toggling}
+									onCheckedChange={toggleItem}
+									title={
+										item.enabled
+											? textData._LeftSideBar._LeftLocal._Filter.Enabled
+											: textData._LeftSideBar._LeftLocal._Filter.Disabled
+									}
+								/>
 								<Input
 									onFocus={(e) => {
 										e.target.select();

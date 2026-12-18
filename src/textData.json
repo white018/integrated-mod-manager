@@ -89,7 +89,8 @@
 			"UnableCat": "Unable to categorize: <item/>",
 			"ErrInstall": "Error installing <item/>",
 			"SuccessInstall": "<success/>/<total/> mod(s) installed successfully.",
-			"SkippedNonArchive": "Skipped <count/> non-archive item(s)."
+			"SkippedNonArchive": "Skipped <count/> non-archive item(s).",
+			"ErrToggle": "Failed to toggle mod."
 		},
 		"_Help": {
 			"SwitchGames": {
@@ -836,7 +837,8 @@
 			"UnableCat": "无法分类：<item/>",
 			"ErrInstall": "安装 <item/> 时出错",
 			"SuccessInstall": "<success/>/<total/> 个模组安装成功。",
-			"SkippedNonArchive": "Skipped <count/> non-archive item(s)."
+			"SkippedNonArchive": "Skipped <count/> non-archive item(s).",
+			"ErrToggle": "Failed to toggle mod."
 		},
 		"_Help": {
 			"SwitchGames": {
@@ -1565,7 +1567,8 @@
 			"UnableCat": "Невозможно категоризировать: <item/>",
 			"ErrInstall": "Ошибка установки <item/>",
 			"SuccessInstall": "<success/>/<total/> модов успешно установлено.",
-			"SkippedNonArchive": "Skipped <count/> non-archive item(s)."
+			"SkippedNonArchive": "Skipped <count/> non-archive item(s).",
+			"ErrToggle": "Failed to toggle mod."
 		},
 		"_Help": {
 			"SwitchGames": {
@@ -2321,7 +2324,8 @@
 			"UnableCat": "分類できません：<item/>",
 			"ErrInstall": "<item/>のインストール中にエラーが発生しました",
 			"SuccessInstall": "<success/>/<total/> 個のModが正常にインストールされました。",
-			"SkippedNonArchive": "アーカイブ以外の <count/> 件をスキップしました。"
+			"SkippedNonArchive": "アーカイブ以外の <count/> 件をスキップしました。",
+			"ErrToggle": "Modの切り替えに失敗しました。"
 		},
 		"_Help": {
 			"SwitchGames": {
@@ -3068,7 +3072,8 @@
 			"UnableCat": "분류할 수 없습니다: <item/>",
 			"ErrInstall": "<item/> 설치 중 오류 발생",
 			"SuccessInstall": "<success/>/<total/>개의 모드가 성공적으로 설치되었습니다.",
-			"SkippedNonArchive": "Skipped <count/> non-archive item(s)."
+			"SkippedNonArchive": "Skipped <count/> non-archive item(s).",
+			"ErrToggle": "Failed to toggle mod."
 		},
 		"_Help": {
 			"SwitchGames": {
