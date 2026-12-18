@@ -328,6 +328,11 @@
 						"LeftClick": "Left Click",
 						"RightClick": "Right Click"
 					},
+					"CategoryView": "Category View",
+					"_CategoryView": {
+						"Bar": "Bar",
+						"Panel": "Panel"
+					},
 					"NSFW": "Online NSFW Content",
 					"_NSFW": {
 						"Remove": "Remove",
@@ -477,7 +482,9 @@
 			"_MainLocal": {
 				"Delete": "Delete",
 				"Irrev": "This action is irreversible.",
-				"NoMods": "No mods found in directory"
+				"NoMods": "No mods found in directory",
+				"SearchCategory": "Search categories...",
+				"NoModsInCategory": "No mods in this category"
 			}
 		},
 		"_Progress": {
@@ -1047,6 +1054,11 @@
 						"LeftClick": "左键点击",
 						"RightClick": "右键点击"
 					},
+					"CategoryView": "Category View",
+					"_CategoryView": {
+						"Bar": "Bar",
+						"Panel": "Panel"
+					},
 					"NSFW": "在线 NSFW 内容",
 					"_NSFW": {
 						"Remove": "移除",
@@ -1197,7 +1209,9 @@
 			"_MainLocal": {
 				"Delete": "删除",
 				"Irrev": "此操作不可逆转。",
-				"NoMods": "目录中未找到模组"
+				"NoMods": "目录中未找到模组",
+				"SearchCategory": "Search categories...",
+				"NoModsInCategory": "No mods in this category"
 			}
 		},
 		"_Progress": {
@@ -1795,6 +1809,11 @@
 						"LeftClick": "Левый клик",
 						"RightClick": "Правый клик"
 					},
+					"CategoryView": "Category View",
+					"_CategoryView": {
+						"Bar": "Bar",
+						"Panel": "Panel"
+					},
 					"NSFW": "Онлайн NSFW контент",
 					"_NSFW": {
 						"Remove": "Удалить",
@@ -1944,7 +1963,9 @@
 			"_MainLocal": {
 				"Delete": "Удалить",
 				"Irrev": "Это действие НЕЛЬЗЯ отменить.",
-				"NoMods": "Моды не найдены в папке"
+				"NoMods": "Моды не найдены в папке",
+				"SearchCategory": "Search categories...",
+				"NoModsInCategory": "No mods in this category"
 			}
 		},
 		"_Progress": {
@@ -2533,6 +2554,11 @@
 						"LeftClick": "左クリック",
 						"RightClick": "右クリック"
 					},
+					"CategoryView": "カテゴリ表示",
+					"_CategoryView": {
+						"Bar": "バー",
+						"Panel": "パネル"
+					},
 					"NSFW": "オンライン NSFW コンテンツ",
 					"_NSFW": {
 						"Remove": "除去",
@@ -2682,7 +2708,9 @@
 			"_MainLocal": {
 				"Delete": "削除",
 				"Irrev": "この操作は元に戻せません。",
-				"NoMods": "ディレクトリにModが見つかりません"
+				"NoMods": "ディレクトリにModが見つかりません",
+				"SearchCategory": "カテゴリを検索...",
+				"NoModsInCategory": "このカテゴリにModはありません"
 			}
 		},
 		"_Progress": {
@@ -3269,6 +3297,11 @@
 						"LeftClick": "왼쪽 클릭",
 						"RightClick": "오른쪽 클릭"
 					},
+					"CategoryView": "Category View",
+					"_CategoryView": {
+						"Bar": "Bar",
+						"Panel": "Panel"
+					},
 					"NSFW": "온라인 NSFW 콘텐츠",
 					"_NSFW": {
 						"Remove": "제거",
@@ -3418,7 +3451,9 @@
 			"_MainLocal": {
 				"Delete": "삭제",
 				"Irrev": "이 작업은 되돌릴 수 없습니다.",
-				"NoMods": "디렉토리에서 모드를 찾을 수 없습니다"
+				"NoMods": "디렉토리에서 모드를 찾을 수 없습니다",
+				"SearchCategory": "Search categories...",
+				"NoModsInCategory": "No mods in this category"
 			}
 		},
 		"_Progress": {
