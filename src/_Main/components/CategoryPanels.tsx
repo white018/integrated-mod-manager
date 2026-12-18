@@ -2,7 +2,7 @@ import { Input } from "@/components/ui/input";
 import { LocalCategory, normalizeCategoryName, useLocalCategories } from "@/hooks/use-local-categories";
 import { UNCATEGORIZED } from "@/utils/consts";
 import { CATEGORY, CATEGORY_PANEL_OPEN, TEXT_DATA } from "@/utils/vars";
-import { useAtomValue, useSetAtom } from "jotai";
+import { Atom, useAtomValue, useSetAtom } from "jotai";
 import { FileQuestionIcon, GroupIcon, SearchIcon } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -18,6 +18,12 @@ export function CategoryIcon({ cat, className = "" }: { cat: { _sName: string; _
 			src={cat._sIconUrl || "err"}
 		/>
 	);
+}
+
+export function categoryLabel(name: string, textData: typeof TEXT_DATA extends Atom<infer T> ? T : never) {
+	if (name == "All") return textData.All;
+	if (name == UNCATEGORIZED) return textData._Main._components._BottomBar.Uncategorized;
+	return name;
 }
 
 function CategoryPanels() {
@@ -111,11 +117,7 @@ function CategoryPanels() {
 					>
 						<CategoryIcon cat={cat} className="w-14 h-14" />
 						<span className="w-full text-sm text-center truncate">
-							{cat._sName == "All"
-								? textData.All
-								: cat._sName == UNCATEGORIZED
-									? textData._Main._components._BottomBar.Uncategorized
-									: cat._sName}
+							{categoryLabel(cat._sName, textData)}
 						</span>
 						<span className="text-muted-foreground text-xs">
 							{cat.total == 0 ? "0" : `${cat.enabled}/${cat.total}`}

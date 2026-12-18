@@ -24,14 +24,14 @@ import { toggleMod } from "@/utils/filesys";
 import MiniSearch from "minisearch";
 import { join, setChange } from "@/utils/hotreload";
 import { toFs } from "@/utils/pathsep";
-import { managedSRC, UNCATEGORIZED } from "@/utils/consts";
+import { managedSRC } from "@/utils/consts";
 import { openPath } from "@tauri-apps/plugin-opener";
 import { Mod } from "@/utils/types";
 import { addToast } from "@/_Toaster/ToastProvider";
 import { info } from "@/lib/logger";
 import { Button } from "@/components/ui/button";
-import { ArrowLeftIcon } from "lucide-react";
-import { CategoryIcon } from "./components/CategoryPanels";
+import { ArrowLeftIcon, DownloadIcon } from "lucide-react";
+import { CategoryIcon, categoryLabel } from "./components/CategoryPanels";
 import { useLocalCategories } from "@/hooks/use-local-categories";
 // import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 // import { RefreshCwIcon } from "lucide-react";
@@ -383,9 +383,18 @@ function MainLocal() {
 				<label>
 					{modList.length == 0 ? textData._Main._MainLocal.NoMods : textData._Main._MainLocal.NoModsInCategory}
 				</label>
+				{categoryEmpty && (
+					<label className="flex items-center gap-2 mt-2 text-sm">
+						<DownloadIcon className="w-4 h-4" />
+						{textData._Main._MainLocal.DropToInstall.replace(
+							"<category/>",
+							categoryLabel(currentCategory._sName, textData)
+						)}
+					</label>
+				)}
 			</div>
 		);
-	}, [modList, source, categoryEmpty, textData]);
+	}, [modList, source, categoryEmpty, currentCategory, textData]);
 	// info(conflicts);
 	return (
 		<>
@@ -402,11 +411,7 @@ function MainLocal() {
 						</Button>
 						<CategoryIcon cat={currentCategory} className="w-8 h-8" />
 						<span className="max-w-48 truncate">
-							{currentCategory._sName == "All"
-								? textData.All
-								: currentCategory._sName == UNCATEGORIZED
-									? textData._Main._components._BottomBar.Uncategorized
-									: currentCategory._sName}
+							{categoryLabel(currentCategory._sName, textData)}
 						</span>
 					</div>
 				)}
